@@ -1,0 +1,504 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab{padding:7px 14px;border-radius:20px;border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info);font-weight:500}
+.section{display:none}.section.active{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.card-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:.5rem;display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.badge-blue{background:var(--color-background-info);color:var(--color-text-info)}
+.badge-teal{background:#E1F5EE;color:#0F6E56}
+.badge-amber{background:#FAEEDA;color:#854F0B}
+.badge-red{background:#FCEBEB;color:#A32D2D}
+.badge-purple{background:#EEEDFE;color:#534AB7}
+.def{font-size:14px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:.5rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.kv-key{color:var(--color-text-secondary);font-weight:500;white-space:nowrap;padding:2px 0}
+.kv-val{color:var(--color-text-primary);padding:2px 0;line-height:1.5}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1rem 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.q-num{font-size:12px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:4px}
+.q-text{font-size:14px;color:var(--color-text-primary);line-height:1.6;margin-bottom:.75rem;font-weight:500}
+.q-choices{display:flex;flex-direction:column;gap:6px;margin-bottom:.75rem}
+.choice{padding:8px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);font-size:13px;cursor:pointer;color:var(--color-text-primary);background:var(--color-background-primary);text-align:left;transition:all .15s}
+.choice:hover{background:var(--color-background-secondary);border-color:var(--color-border-secondary)}
+.choice.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.choice.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.choice.reveal{background:#E6F1FB;border-color:#185FA5;color:#0C447C}
+.explain{font-size:13px;padding:8px 12px;border-radius:var(--border-radius-md);margin-top:6px;line-height:1.5;display:none}
+.explain.show{display:block}
+.explain.ok{background:#EAF3DE;color:#3B6D11}
+.explain.no{background:#FCEBEB;color:#A32D2D}
+.score-bar{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem;font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between}
+.score-num{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.list-item{display:flex;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-primary);line-height:1.5}
+.list-item:last-child{border-bottom:none}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--color-text-secondary);flex-shrink:0;margin-top:7px}
+.dot-blue{background:#185FA5}
+.dot-teal{background:#0F6E56}
+.dot-amber{background:#854F0B}
+.dot-purple{background:#534AB7}
+.dot-red{background:#A32D2D}
+.section-h{font-size:12px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.06em;text-transform:uppercase;margin:1.5rem 0 .75rem}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);margin:2px}
+.compare-row{display:grid;grid-template-columns:120px 1fr 1fr;gap:0;font-size:13px}
+.compare-row>div{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);line-height:1.4}
+.compare-row.head{background:var(--color-background-secondary);font-weight:500}
+.compare-row:last-child>div{border-bottom:none}
+.col-a{color:var(--color-text-info)}
+.col-b{color:#0F6E56}
+.label{color:var(--color-text-secondary)}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">ITEC 60 Final Exam Reviewer — Modules 4 and 5</h2>
+
+<div style="margin-bottom:1.5rem">
+  <div style="font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">ITEC 60 — Final Exam Reviewer</div>
+  <div style="font-size:13px;color:var(--color-text-secondary)">Module 4: Scripting Techniques &nbsp;·&nbsp; Module 5: Software Security Practices</div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="showTab('m4-concepts')">M4 Concepts</button>
+  <button class="tab" onclick="showTab('m5-concepts')">M5 Concepts</button>
+  <button class="tab" onclick="showTab('cheatsheet')">Quick Reference</button>
+  <button class="tab" onclick="showTab('quiz')">Practice Quiz</button>
+</div>
+
+<div id="m4-concepts" class="section active">
+  <div class="section-h">Module 4 — Scripting Techniques</div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-code" aria-hidden="true"></i> What is scripting? <span class="badge badge-blue">Core</span></div>
+    <div class="def">Scripting is a way of delivering instructions to a computer that tell it what to do, when, and how. Scripts run in a runtime environment using an interpreter — not a compiler.</div>
+    <hr class="divider">
+    <div class="kv">
+      <span class="kv-key">Key feature</span><span class="kv-val">Interpreted at runtime (no compilation step)</span>
+      <span class="kv-key">All scripting languages are</span><span class="kv-val">Programming languages</span>
+      <span class="kv-key">But not all programming languages are</span><span class="kv-val">Scripting languages</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-arrows-diff" aria-hidden="true"></i> Scripting vs. Programming</div>
+    <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden">
+      <div class="compare-row head">
+        <div>Feature</div><div class="col-a">Scripting</div><div class="col-b">Programming</div>
+      </div>
+      <div class="compare-row"><div class="label">Execution</div><div>Interpreted at runtime</div><div>Usually compiled first</div></div>
+      <div class="compare-row"><div class="label">Purpose</div><div>Task automation, glue code</div><div>App/system development</div></div>
+      <div class="compare-row"><div class="label">Dev speed</div><div>Fast prototyping</div><div>Slower, more optimized</div></div>
+      <div class="compare-row"><div class="label">Use cases</div><div>Web, sysadmin, automation</div><div>OS, enterprise systems</div></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-server" aria-hidden="true"></i> Server-side scripting <span class="badge badge-teal">Back-end</span></div>
+      <div class="def">Runs on the web server. Script is hidden from visitors — more secure approach.</div>
+      <hr class="divider">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Used for:</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Creating dynamic websites</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Handling user queries</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Generating and providing data</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-browser" aria-hidden="true"></i> Client-side scripting <span class="badge badge-blue">Front-end</span></div>
+      <div class="def">Runs in the user's browser. Visible to visitors. Runs locally for better performance.</div>
+      <hr class="divider">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Used for:</div>
+      <div class="list-item"><span class="dot dot-blue"></span>Building user interfaces</div>
+      <div class="list-item"><span class="dot dot-blue"></span>Lighter functionality</div>
+      <div class="list-item"><span class="dot dot-blue"></span>Less strain on the server</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-list" aria-hidden="true"></i> Examples of Scripting Languages</div>
+    <div class="kv">
+      <span class="kv-key">JavaScript</span><span class="kv-val">Dominates front-end web dev; backend via Node.js</span>
+      <span class="kv-key">Python</span><span class="kv-val">Automation, data science, AI/ML, scripting tools</span>
+      <span class="kv-key">Shell/Bash</span><span class="kv-val">Linux/Unix system-level scripting and automation</span>
+      <span class="kv-key">PHP</span><span class="kv-val">Server-side web development</span>
+      <span class="kv-key">PowerShell</span><span class="kv-val">Windows system administration scripting</span>
+      <span class="kv-key">Perl</span><span class="kv-val">Legacy system administration scripts</span>
+      <span class="kv-key">Go (Golang)</span><span class="kv-val">Compiled, but used in scripting scenarios for speed</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-thumb-up" aria-hidden="true"></i> Advantages</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Great starting point for beginners</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Easier to learn and use</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Quick implementation</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Open-source and free</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Portable and cross-platform</div>
+      <div class="list-item"><span class="dot dot-teal"></span>Lighter memory requirement</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-thumb-down" aria-hidden="true"></i> Disadvantages</div>
+      <div class="list-item"><span class="dot dot-red"></span>Lack of optimizations</div>
+      <div class="list-item"><span class="dot dot-red"></span>Slower execution (interpreted)</div>
+      <div class="list-item"><span class="dot dot-red"></span>Organization requirements — harder to maintain large codebases</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-bulb" aria-hidden="true"></i> Influence of Scripting Languages</div>
+    <div class="kv">
+      <span class="kv-key">Developer productivity</span><span class="kv-val">Rapid development; frameworks use scripting to configure behavior</span>
+      <span class="kv-key">Automation</span><span class="kv-val">Automates testing, deployment (CI/CD), data migration, monitoring</span>
+      <span class="kv-key">Full-stack dev</span><span class="kv-val">JavaScript via Node.js works on both client and server sides</span>
+      <span class="kv-key">DevOps/IaC</span><span class="kv-val">Ansible, Terraform, Docker use declarative scripting for infrastructure</span>
+    </div>
+  </div>
+
+  <div class="section-h">Most Common Scripting Techniques</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-robot" aria-hidden="true"></i> Automation Scripting <span class="badge badge-blue">IT Ops</span></div>
+      <div class="def">Automatically perform tasks (file backups, system updates, sending emails, cleaning logs) without human involvement.</div>
+      <hr class="divider">
+      <div style="font-size:12px;color:var(--color-text-secondary)">Used by: IT depts, web hosting, DevOps</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-world" aria-hidden="true"></i> Web Scripting <span class="badge badge-teal">Front-end</span></div>
+      <div class="def">Dynamic content — changing text, validating forms, reacting to clicks, loading data without page reload.</div>
+      <hr class="divider">
+      <div style="font-size:12px;color:var(--color-text-secondary)">Used in: SPAs, web apps, front-end dev</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-terminal" aria-hidden="true"></i> System Scripting <span class="badge badge-amber">SysAdmin</span></div>
+      <div class="def">Automates OS-level tasks: managing users, monitoring processes, copying files, installing software from the command line.</div>
+      <hr class="divider">
+      <div style="font-size:12px;color:var(--color-text-secondary)">Used in: IT support, network maint., servers</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-test-pipe" aria-hidden="true"></i> Scripting for Testing <span class="badge badge-purple">QA</span></div>
+      <div class="def">Automatically checks if parts of a program behave correctly. Tests functions, systems, or simulates user interaction.</div>
+      <hr class="divider">
+      <div style="font-size:12px;color:var(--color-text-secondary)">Used in: QA testing, web, mobile dev</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-refresh" aria-hidden="true"></i> DevOps Scripting <span class="badge badge-blue">CI/CD</span></div>
+      <div class="def">Automates building, testing, and deploying applications. Used inside CI/CD pipelines.</div>
+      <hr class="divider">
+      <div style="font-size:12px;color:var(--color-text-secondary)">Used in: DevOps, cloud, delivery pipelines</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Data Scripting <span class="badge badge-teal">Analytics</span></div>
+      <div class="def">Processes large data automatically: cleaning messy data, analyzing trends, or generating reports.</div>
+      <hr class="divider">
+      <div style="font-size:12px;color:var(--color-text-secondary)">Used in: data science, BI, research</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-puzzle" aria-hidden="true"></i> Embedded Scripting <span class="badge badge-amber">Apps</span></div>
+      <div class="def">Lets users customize application behavior by embedding small scripts into the app itself (e.g., VBA in Excel).</div>
+      <hr class="divider">
+      <div style="font-size:12px;color:var(--color-text-secondary)">Example: VBA for Excel automation</div>
+    </div>
+  </div>
+</div>
+
+<div id="m5-concepts" class="section">
+  <div class="section-h">Module 5 — Software Security Practices</div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-shield" aria-hidden="true"></i> What is Software Security? <span class="badge badge-blue">Core</span></div>
+    <div class="def">Keeping digital systems and data safe from harm. Ensures only authorized users can access sensitive information while blocking hackers, viruses, and other threats.</div>
+    <hr class="divider">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px">The CIA Triad — Three main goals:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div style="text-align:center;padding:10px;background:var(--color-background-info);border-radius:var(--border-radius-md)">
+        <div style="font-size:11px;color:var(--color-text-info);font-weight:500">CONFIDENTIALITY</div>
+        <div style="font-size:11px;color:var(--color-text-info);margin-top:2px">Only authorized access</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:#EAF3DE;border-radius:var(--border-radius-md)">
+        <div style="font-size:11px;color:#3B6D11;font-weight:500">INTEGRITY</div>
+        <div style="font-size:11px;color:#3B6D11;margin-top:2px">Data stays accurate</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:#FAEEDA;border-radius:var(--border-radius-md)">
+        <div style="font-size:11px;color:#854F0B;font-weight:500">AVAILABILITY</div>
+        <div style="font-size:11px;color:#854F0B;margin-top:2px">Systems stay accessible</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-h">Common Security Issues</div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-database" aria-hidden="true"></i> SQL Injection <span class="badge badge-red">High Risk</span></div>
+    <div class="def">Attackers exploit weaknesses in SQL queries to gain unauthorized access to a database by inserting malicious code into SQL statements.</div>
+    <hr class="divider">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">How it happens:</div>
+    <div class="list-item"><span class="dot dot-red"></span>Unvalidated/unsanitized user input</div>
+    <div class="list-item"><span class="dot dot-red"></span>Poorly designed SQL queries</div>
+    <div class="list-item"><span class="dot dot-red"></span>Vulnerable software with exploitable weaknesses</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-eye-off" aria-hidden="true"></i> Exposure to Sensitive Data <span class="badge badge-red">High Risk</span></div>
+    <div class="def">Unauthorized parties gaining access to private/sensitive information through various attack vectors.</div>
+    <hr class="divider">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Attack vectors:</div>
+    <div class="list-item"><span class="dot dot-red"></span>Unprotected storage — brute force or vulnerability exploits</div>
+    <div class="list-item"><span class="dot dot-red"></span>Unsecured transmission — packet sniffers, network exploits</div>
+    <div class="list-item"><span class="dot dot-red"></span>Insider threats — employees mishandling or leaking data</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-code" aria-hidden="true"></i> Cross-Site Scripting (XSS) <span class="badge badge-red">High Risk</span></div>
+    <div class="def">Security flaw allowing attackers to inject malicious code into a website, which executes in the user's browser. Leads to info theft or unauthorized account access.</div>
+    <hr class="divider">
+    <div class="kv">
+      <span class="kv-key">Reflected XSS</span><span class="kv-val">Malicious code injected into search terms, executed when results are viewed</span>
+      <span class="kv-key">DOM-based XSS</span><span class="kv-val">User input modifies the DOM — happens when JS dynamically updates page content</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Real-World Impact Examples</div>
+    <div class="kv">
+      <span class="kv-key">Equifax (2017)</span><span class="kv-val">143M consumers exposed → $700M settlement with US FTC (Financial Losses)</span>
+      <span class="kv-key">Target (2013)</span><span class="kv-val">40M credit/debit cards stolen → $202M in losses (Financial Losses)</span>
+      <span class="kv-key">Uber (2016)</span><span class="kv-val">57M users/drivers exposed → $148M settlement with state AGs (Legal Penalties)</span>
+    </div>
+  </div>
+
+  <div class="section-h">Best Coding Practices</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title" style="font-size:13px">1. Industry-specific coding standards</div>
+      <div class="def" style="font-size:12px">Standards vary by industry (automotive vs gaming). Choose the right standard for your domain.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size:13px">2. Code readability</div>
+      <div class="def" style="font-size:12px">Few lines, proper naming, indentation, DRY principle, avoid deep nesting, capitalize SQL keywords.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size:13px">3. Meaningful names</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">
+        <div><b style="font-weight:500">camelCase</b> — myVariable</div>
+        <div><b style="font-weight:500">snake_case</b> — my_variable</div>
+        <div><b style="font-weight:500">kebab-case</b> — my-variable</div>
+        <div><b style="font-weight:500">PascalCase</b> — MyVariable</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size:13px">4. One identifier, one purpose</div>
+      <div class="def" style="font-size:12px">Never reuse a variable or function name for different concepts — causes confusion and bugs.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size:13px">5. Comments and documentation</div>
+      <div class="def" style="font-size:12px">Comments explain logic and purpose. Transform complex algorithms into understandable information.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size:13px">6. Efficient data processing</div>
+      <div class="def" style="font-size:12px">Divide code into smaller modules/functions. Identify inefficient algorithms and refactor.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size:13px">7. Version control (Git)</div>
+      <div class="def" style="font-size:12px">Track changes, revert to earlier versions, collaborate via branching, merging, commit history.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-size:13px">8. Exception handling</div>
+      <div class="def" style="font-size:12px">Use try-catch blocks. Enable auto-recovery. Handle slowness. Use real-time log analysis.</div>
+    </div>
+  </div>
+
+  <div class="section-h">Authentication, Authorization &amp; Encryption</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-lock" aria-hidden="true"></i> Auth trio — key distinctions</div>
+    <div class="kv">
+      <span class="kv-key">Authentication</span><span class="kv-val">Proves identity — who are you? (user proves identity to server, or server proves it to client)</span>
+      <span class="kv-key">Authorization</span><span class="kv-val">Grants permission — what are you allowed to do? (server checks if client has access rights)</span>
+      <span class="kv-key">Encryption</span><span class="kv-val">Transforms data to unreadable form. Only those with a decryption key can read it. Uses SSH/SSL protocols.</span>
+    </div>
+    <hr class="divider">
+    <div style="font-size:12px;color:var(--color-text-secondary)">SSL drives the secure part of "https://" sites. All data in SSL transactions is encrypted between browser and web server.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-key" aria-hidden="true"></i> JWT — JSON Web Tokens <span class="badge badge-purple">RFC 7519</span></div>
+    <div class="def">Open standard for securely transmitting information between parties as a JSON object. Digitally signed using HMAC, RSA, or public/private key pairs.</div>
+    <hr class="divider">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px">Structure: <code style="font-family:var(--font-mono);background:var(--color-background-secondary);padding:2px 6px;border-radius:4px">xxxxx.yyyyy.zzzzz</code></div>
+    <div class="kv">
+      <span class="kv-key">Header</span><span class="kv-val">Token type (JWT) + signing algorithm (e.g. HMAC SHA256 or RSA)</span>
+      <span class="kv-key">Payload</span><span class="kv-val">Claims — registered (iss, exp, sub), public, and private claims</span>
+      <span class="kv-key">Signature</span><span class="kv-val">Encoded header + encoded payload + secret, signed. Verifies message wasn't tampered.</span>
+    </div>
+    <hr class="divider">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">When to use JWT:</div>
+    <div class="list-item"><span class="dot dot-purple"></span><b style="font-weight:500">Authorization</b> — after login, each request includes the JWT to access permitted routes</div>
+    <div class="list-item"><span class="dot dot-purple"></span><b style="font-weight:500">Information exchange</b> — securely transmit data between parties using signed tokens</div>
+    <hr class="divider">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">JWT Payload claim types:</div>
+    <div class="kv">
+      <span class="kv-key">Registered</span><span class="kv-val">Predefined, optional but recommended: iss, exp, sub</span>
+      <span class="kv-key">Public</span><span class="kv-val">Defined by JWT users; registered in IANA or as a URI to avoid collisions</span>
+      <span class="kv-key">Private</span><span class="kv-val">Custom claims shared between parties; neither registered nor public</span>
+    </div>
+  </div>
+</div>
+
+<div id="cheatsheet" class="section">
+  <div class="section-h">Quick Reference — Must-Know for the Exam</div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-list-check" aria-hidden="true"></i> M4 — Terms to memorize</div>
+    <div class="kv">
+      <span class="kv-key">Scripting language</span><span class="kv-val">Uses an interpreter; short, fast; does not need a compiler</span>
+      <span class="kv-key">DRY principle</span><span class="kv-val">Don't Repeat Yourself — avoid code duplication</span>
+      <span class="kv-key">CI/CD</span><span class="kv-val">Continuous Integration / Continuous Deployment — automated delivery pipeline</span>
+      <span class="kv-key">IaC</span><span class="kv-val">Infrastructure as Code — Ansible, Terraform, Docker manage infrastructure via scripts</span>
+      <span class="kv-key">Node.js</span><span class="kv-val">Allows JavaScript to run on the server side (full-stack development)</span>
+      <span class="kv-key">VBA</span><span class="kv-val">Visual Basic for Applications — embedded scripting in Excel</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-list-check" aria-hidden="true"></i> M5 — Terms to memorize</div>
+    <div class="kv">
+      <span class="kv-key">CIA Triad</span><span class="kv-val">Confidentiality, Integrity, Availability — the 3 main goals of software security</span>
+      <span class="kv-key">SQL Injection</span><span class="kv-val">Malicious SQL code inserted into queries to access/modify/delete database data</span>
+      <span class="kv-key">XSS</span><span class="kv-val">Cross-Site Scripting — injecting malicious code that executes in user's browser</span>
+      <span class="kv-key">Authentication</span><span class="kv-val">Proving identity (who you are)</span>
+      <span class="kv-key">Authorization</span><span class="kv-val">Granting permissions (what you can do)</span>
+      <span class="kv-key">Encryption</span><span class="kv-val">Transforms data to unreadable form; uses SSH/SSL</span>
+      <span class="kv-key">JWT</span><span class="kv-val">JSON Web Token — 3 parts: Header.Payload.Signature</span>
+      <span class="kv-key">HMAC</span><span class="kv-val">Hash-based Message Authentication Code — one signing algorithm for JWT</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-code" aria-hidden="true"></i> Naming convention cheat sheet</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <div style="font-size:11px;color:var(--color-text-secondary);font-weight:500;margin-bottom:4px">camelCase</div>
+        <code style="font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary)">myVariableName</code>
+      </div>
+      <div style="padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <div style="font-size:11px;color:var(--color-text-secondary);font-weight:500;margin-bottom:4px">snake_case</div>
+        <code style="font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary)">my_variable_name</code>
+      </div>
+      <div style="padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <div style="font-size:11px;color:var(--color-text-secondary);font-weight:500;margin-bottom:4px">kebab-case</div>
+        <code style="font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary)">my-variable-name</code>
+      </div>
+      <div style="padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <div style="font-size:11px;color:var(--color-text-secondary);font-weight:500;margin-bottom:4px">PascalCase</div>
+        <code style="font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary)">MyVariableName</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-bolt" aria-hidden="true"></i> JWT structure quick recap</div>
+    <div style="font-family:var(--font-mono);font-size:13px;background:var(--color-background-secondary);padding:10px 14px;border-radius:var(--border-radius-md);margin-bottom:10px;letter-spacing:.03em">
+      <span style="color:#185FA5">Header</span> <span style="color:var(--color-text-secondary)">.</span> <span style="color:#0F6E56">Payload</span> <span style="color:var(--color-text-secondary)">.</span> <span style="color:#854F0B">Signature</span>
+    </div>
+    <div class="kv">
+      <span class="kv-key" style="color:#185FA5">Header</span><span class="kv-val">Token type + algorithm (HMAC SHA256 / RSA)</span>
+      <span class="kv-key" style="color:#0F6E56">Payload</span><span class="kv-val">Claims: registered (iss, exp, sub) / public / private</span>
+      <span class="kv-key" style="color:#854F0B">Signature</span><span class="kv-val">Verifies integrity — proves token wasn't altered</span>
+    </div>
+  </div>
+</div>
+
+<div id="quiz" class="section">
+  <div class="section-h">Practice Quiz — 15 Questions</div>
+  <div class="score-bar" id="score-bar" style="display:none">
+    <span>Score so far</span>
+    <span><span class="score-num" id="score-val">0</span> / <span id="score-total">0</span> answered</span>
+  </div>
+
+  <div id="quiz-container"></div>
+  <button onclick="resetQuiz()" style="margin-top:1rem;padding:8px 18px;font-size:13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer">
+    <i class="ti ti-refresh" aria-hidden="true"></i> Reset quiz
+  </button>
+</div>
+
+</div>
+
+<script>
+const questions=[
+{q:"What is the primary difference between a scripting language and a compiled programming language?",choices:["Scripting languages require more memory","Scripting languages are interpreted at runtime while compiled languages are compiled before execution","Scripting languages can only run on servers","Scripting languages cannot be used for web development"],answer:1,explain:"Scripting languages use an interpreter to execute code at runtime. Compiled languages (like C, Java) are compiled into machine code before running."},
+{q:"Which of the following is an example of a server-side scripting language?",choices:["HTML","CSS","PHP","VBA"],answer:2,explain:"PHP runs on the web server (back-end) and is a classic server-side scripting language. HTML and CSS are markup/style languages; VBA runs inside desktop apps."},
+{q:"What does the DRY principle stand for?",choices:["Don't Run Yourself","Don't Repeat Yourself","Data Redundancy Yields","Dynamic Runtime Yieldng"],answer:1,explain:"DRY stands for 'Don't Repeat Yourself' — a best practice to avoid code duplication, making code easier to maintain."},
+{q:"Node.js enables which scripting language to run on the server side?",choices:["Python","PHP","JavaScript","Perl"],answer:2,explain:"Node.js is a runtime that allows JavaScript (normally a front-end language) to be used on the back-end, enabling full-stack development."},
+{q:"Which scripting technique is used in CI/CD pipelines?",choices:["Embedded scripting","Data scripting","Web scripting","DevOps scripting"],answer:3,explain:"DevOps scripting automates building, testing, and deploying applications — it is the core technique used in CI/CD (Continuous Integration/Continuous Deployment) pipelines."},
+{q:"What are the THREE main goals of software security? (CIA Triad)",choices:["Coding, Integrity, Authentication","Confidentiality, Integrity, Availability","Control, Isolation, Access","Compilation, Inspection, Analysis"],answer:1,explain:"The CIA Triad is Confidentiality (only authorized access), Integrity (data remains accurate), and Availability (systems stay accessible)."},
+{q:"SQL injection attacks primarily occur due to which of the following?",choices:["Strong passwords","Unvalidated or unsanitized user input","Using compiled languages","Encrypted connections"],answer:1,explain:"SQL injection most commonly occurs when user input is not properly validated or sanitized, allowing attackers to insert malicious SQL code into queries."},
+{q:"What type of XSS attack occurs when user input is used to modify the Document Object Model (DOM)?",choices:["Reflected XSS","Stored XSS","DOM-based XSS","Blind XSS"],answer:2,explain:"DOM-based XSS occurs specifically when JavaScript dynamically updates web page content based on user input, modifying the DOM with unsanitized data."},
+{q:"In the context of security, what is the difference between Authentication and Authorization?",choices:["They are the same thing","Authentication proves identity; Authorization grants permissions","Authorization proves identity; Authentication grants permissions","Authentication encrypts data; Authorization decrypts it"],answer:1,explain:"Authentication = proving WHO you are. Authorization = determining WHAT you are allowed to do. Authentication typically happens before authorization."},
+{q:"What is a JSON Web Token (JWT) used for?",choices:["Storing database records","Styling web pages","Securely transmitting information between parties as a digitally signed JSON object","Compiling JavaScript code"],answer:2,explain:"JWT (RFC 7519) is an open standard for securely transmitting information between parties as a digitally signed JSON object. Common use: user authorization after login."},
+{q:"What are the THREE parts of a JWT, in order?",choices:["Token, Claims, Secret","Header, Payload, Signature","Username, Password, Salt","Public Key, Private Key, Signature"],answer:1,explain:"A JWT consists of three Base64-URL encoded parts separated by dots: Header (type + algorithm), Payload (claims), and Signature (verification)."},
+{q:"Which naming convention uses underscores to separate words in all lowercase?",choices:["camelCase","PascalCase","kebab-case","snake_case"],answer:3,explain:"snake_case uses underscores between lowercase words, e.g. my_variable_name. It is common in Python, database column names, and file names."},
+{q:"Which SSL/SSH protocol drives the secure 'https://' used in e-commerce sites?",choices:["SSH","SSL","JWT","HMAC"],answer:1,explain:"SSL (Secure Socket Layer) drives the 'https://' secure protocol used in e-commerce. All data in SSL transactions is encrypted between the browser (client) and web server."},
+{q:"A company suffered a data breach exposing 143 million consumers and paid a $700M settlement. Which company was this?",choices:["Target","Uber","Equifax","Facebook"],answer:2,explain:"Equifax suffered a massive data breach in 2017 exposing 143 million consumers, resulting in a $700 million settlement with the US Federal Trade Commission."},
+{q:"What is Embedded Scripting?",choices:["Scripting that runs on a web server","Scripts that automate CI/CD pipelines","Scripting that allows users to customize application behavior by embedding scripts into the app itself","Scripts that process large datasets"],answer:2,explain:"Embedded scripting lets users customize how an application behaves by embedding small scripts into the app itself. Classic example: VBA (Visual Basic for Applications) in Microsoft Excel."}
+];
+
+let answered={},correct=0;
+
+function renderQuiz(){
+  const c=document.getElementById('quiz-container');
+  c.innerHTML='';
+  questions.forEach((q,i)=>{
+    const div=document.createElement('div');
+    div.className='card';
+    div.id='q'+i;
+    const choicesHtml=q.choices.map((ch,ci)=>`<button class="choice" onclick="answer(${i},${ci})" id="c${i}_${ci}">${String.fromCharCode(65+ci)}. ${ch}</button>`).join('');
+    div.innerHTML=`<div class="q-num">Question ${i+1} of ${questions.length}</div><div class="q-text">${q.q}</div><div class="q-choices">${choicesHtml}</div><div class="explain" id="ex${i}"></div>`;
+    c.appendChild(div);
+  });
+}
+
+function answer(qi,ci){
+  if(answered[qi]!==undefined)return;
+  answered[qi]=ci;
+  const q=questions[qi];
+  const isCorrect=ci===q.answer;
+  if(isCorrect)correct++;
+  q.choices.forEach((_,idx)=>{
+    const btn=document.getElementById('c'+qi+'_'+idx);
+    if(idx===q.answer){btn.classList.add(isCorrect?'correct':'reveal');}
+    else if(idx===ci&&!isCorrect){btn.classList.add('wrong');}
+    btn.disabled=true;
+  });
+  const ex=document.getElementById('ex'+qi);
+  ex.textContent=(isCorrect?'Correct! ':'Incorrect. ')+q.explain;
+  ex.className='explain show '+(isCorrect?'ok':'no');
+  updateScore();
+}
+
+function updateScore(){
+  const sb=document.getElementById('score-bar');
+  sb.style.display='flex';
+  document.getElementById('score-val').textContent=correct;
+  document.getElementById('score-total').textContent=Object.keys(answered).length;
+}
+
+function resetQuiz(){
+  answered={};correct=0;
+  document.getElementById('score-bar').style.display='none';
+  renderQuiz();
+}
+
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const labels={'m4-concepts':'M4 Concepts','m5-concepts':'M5 Concepts','cheatsheet':'Quick Reference','quiz':'Practice Quiz'};
+  document.querySelectorAll('.tab').forEach(t=>{if(t.textContent.trim()===labels[id])t.classList.add('active');});
+}
+
+renderQuiz();
+</script>
